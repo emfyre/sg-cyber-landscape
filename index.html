@@ -52,6 +52,17 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 .sg-filters label { display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sg-filters .dash-select { min-width: 150px; }
 .sg-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg); cursor: pointer; align-self: flex-end; }
+.sg-flabel { display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sg-multi { position: relative; }
+.sg-multi > summary { list-style: none; min-width: 150px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sg-multi > summary::-webkit-details-marker { display: none; }
+.sg-multi > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.sg-multi[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.sg-multi-pop { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 260px; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: var(--cds-surface-popover, var(--color-bg)); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); }
+.sg-multi-pop label { flex-direction: row !important; align-items: center; gap: 8px !important; padding: 6px 8px; border-radius: var(--cds-radius); color: var(--color-fg) !important; font-size: var(--cds-font-size-caption); cursor: pointer; }
+.sg-multi-pop label:hover { background: var(--color-panel); }
+.sg-multi-pop input { margin: 0; accent-color: var(--color-fg); }
+.sg-multi-pop .sg-n { margin-left: auto; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .sg-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .sg-count { align-self: flex-end; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sg { container-type: inline-size; }
@@ -202,7 +213,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
       <div class="sg-label">Across the <span data-draw="t-with" data-source="summary" data-field="with_records" data-row="0">—</span> incidents that gave a number</div>
     </div>
     <div class="sg-card sg-tile" id="tile-third" data-embeddable>
-      <div class="sg-label">Came through a supplier or vendor</div>
+      <div class="sg-label">Came through a third party</div>
       <div class="sg-big dash-skeleton" data-draw="t-third" data-source="summary" data-field="third_party" data-row="0">—</div>
       <div class="sg-label">Vendors, app builders and hosted systems</div>
     </div>
@@ -220,6 +231,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
       <label>Attack type<select class="dash-select" data-draw="f-type" aria-label="Attack type" data-source="incidents"></select></label>
       <label>Month made public<select class="dash-select" data-draw="f-month" aria-label="Month" data-source="incidents"></select></label>
       <label>How sure<select class="dash-select" data-draw="f-conf" aria-label="Confirmation" data-source="incidents"></select></label>
+      <div class="sg-flabel"><span id="entry-lbl">Entry point</span><details class="sg-multi" id="entry-multi" data-draw="f-third" data-source="incidents"><summary class="sg-btn" aria-describedby="entry-lbl">Any entry point</summary><div class="sg-multi-pop" role="group" aria-labelledby="entry-lbl"></div></details></div>
       <button type="button" class="sg-btn" id="reset">Clear filters</button>
       <span class="sg-count">Showing <b data-draw="f-count" data-source="filtered_summary" data-field="n" data-row="0">—</b> incidents</span>
     </div>
@@ -277,7 +289,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
       <div class="sg-assess" id="assessment">
         <h3>Assessment: how attacks are happening</h3>
         <p>Most incidents here are plain data breaches (<b data-draw="m" data-source="methods" data-field="data_breach" data-row="0">—</b> of <b data-draw="m" data-source="methods" data-field="total" data-row="0">—</b>): someone got into a database, server or cloud environment and copied personal data. In <b data-draw="m" data-source="methods" data-field="undisclosed" data-row="0">—</b> incidents the organisation did not say how. Where the route is known, three methods keep coming up.</p>
-        <p><b>Suppliers and third parties.</b> <b data-draw="m" data-source="methods" data-field="third_party" data-row="0">—</b> incidents came through a vendor, app builder or hosted service, so one weak provider can expose many brands at once. Examples are the loyalty provider Yotpo, the booking platform Amadeus, the learning platform Canvas and the restaurant platform Atlas Kitchen.</p>
+        <p><b>Third parties.</b> <b data-draw="m" data-source="methods" data-field="third_party" data-row="0">—</b> incidents came through a third party, such as a vendor, app builder or hosted service, so one weak provider can expose many brands at once. Examples are the loyalty provider Yotpo, the booking platform Amadeus, the learning platform Canvas and the restaurant platform Atlas Kitchen.</p>
         <p><b>Weak access and web flaws.</b> Reported causes include stolen or over-privileged logins and service accounts, unpatched or misconfigured web apps and portals, and test or archive systems that still held real customer data.</p>
         <p><b>Ransomware and extortion.</b> <b data-draw="m" data-source="methods" data-field="ransomware" data-row="0">—</b> incidents, but <b data-draw="m" data-source="methods" data-field="ransom_claims" data-row="0">—</b> of them are only leak-site claims, and few firms said what was taken.</p>
         <p>Human error, such as emailing the wrong list or sending recipients in plain view, accounts for <b data-draw="m" data-source="methods" data-field="human_error" data-row="0">—</b>. One state-linked campaign (UNC3886) went after telcos' network equipment rather than customer data. Two 2026 cases involve AI: an AI-written email script exposed members' addresses, and SPH Media suspects AI-enabled attacks. This is a reading of public reports, not a measure of how often each method is used, and many attack routes were never disclosed.</p>
@@ -390,17 +402,17 @@ dash.calc('incidents', {
   inputs: ['incidents_base', 'incidents_added'],
   title: 'Singapore cyber incidents, 2026',
   description: 'The first compilation of incidents joined with those added after a second check of news reports and public trackers.',
-  fn: (incidents_base, incidents_added) => incidents_base.concat(incidents_added),
+  fn: (incidents_base, incidents_added) => incidents_base.concat(incidents_added).map((r) => ({ ...r, entry: r.third_party === 'Yes' ? 'Third party' : r.vector === 'Not disclosed' ? 'Not disclosed' : 'Own systems or staff' })),
 });
 
 dash.calc('filtered', {
   inputs: ['incidents'],
   title: 'Incidents matching the filters',
-  description: 'The incident list narrowed by the sector, attack type, month and confirmation filters, newest first.',
+  description: 'The incident list narrowed by the sector, attack type, month, confirmation and entry point filters, newest first.',
   fn: (incidents) => {
     const p = dash.params();
     return incidents
-      .filter((r) => (!p.sector || r.sector === p.sector) && (!p.type || r.type === p.type) && (!p.month || r.month === p.month) && (!p.confidence || r.confidence === p.confidence))
+      .filter((r) => (!p.sector || r.sector === p.sector) && (!p.type || r.type === p.type) && (!p.month || r.month === p.month) && (!p.confidence || r.confidence === p.confidence) && (!p.entry || String(p.entry).split('|').includes(r.entry)))
       .slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   },
 });
@@ -555,6 +567,33 @@ window.sgSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-sk
   filterSelect('f-type', 'type', 'All attack types', (rows) => uniq(rows, 'type'));
   filterSelect('f-month', 'month', 'All months', (rows) => window.SG_MONTHS.filter((m) => rows.some((r) => r.month === m)));
   filterSelect('f-conf', 'confidence', 'Any status', (rows) => ['Confirmed', 'Reported', 'Claim only'].filter((c) => rows.some((r) => r.confidence === c)));
+  const SG_ENTRIES = [['Third party', 'Third party (supplier, vendor, etc)'], ['Own systems or staff', 'Own systems or staff'], ['Not disclosed', 'Not disclosed']];
+  dash.draw('f-third', (det) => {
+    const d = dash.data('incidents');
+    const rows = d.status === 'ok' ? d.data : [];
+    const chosen = String(dash.params().entry || '').split('|').filter(Boolean);
+    const pop = det.querySelector('.sg-multi-pop');
+    const sum = det.querySelector('summary');
+    pop.replaceChildren(...SG_ENTRIES.map(([v, label]) => {
+      const l = document.createElement('label');
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = v; cb.checked = chosen.includes(v);
+      cb.onchange = () => {
+        const vals = Array.from(pop.querySelectorAll('input:checked')).map((x) => x.value);
+        window.sgState.sel = null;
+        dash.setParams({ entry: vals.length && vals.length < SG_ENTRIES.length ? vals.join('|') : null });
+      };
+      const t = document.createElement('span'); t.textContent = label;
+      const n = document.createElement('span'); n.className = 'sg-n'; n.textContent = rows.filter((r) => r.entry === v).length;
+      l.append(cb, t, n);
+      return l;
+    }));
+    sum.textContent = !chosen.length ? 'Any entry point' : chosen.length === 1 ? (SG_ENTRIES.find((e) => e[0] === chosen[0]) || [0, chosen[0]])[1] : chosen.length + ' selected';
+  });
+  if (!window.sgMultiClose) {
+    window.sgMultiClose = true;
+    document.addEventListener('click', (ev) => { document.querySelectorAll('.sg-multi[open]').forEach((m) => { if (!m.contains(ev.target)) m.open = false; }); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.querySelectorAll('.sg-multi[open]').forEach((m) => { m.open = false; m.querySelector('summary').focus(); }); });
+  }
 
   function policySelect(name, param, allLabel, key) {
     dash.draw(name, (sel) => {
@@ -773,7 +812,7 @@ window.sgSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-sk
     row('Data involved', 'data', r.data);
     row('How it happened', 'vector', r.vector);
     row('Threat actor', 'actor', r.actor);
-    row('Through a supplier', 'third_party', r.third_party);
+    row('Entry point', 'entry', r.entry);
     row('Status', 'status', r.status);
     const dt = document.createElement('dt'); dt.textContent = 'Sources';
     const dd = document.createElement('dd'); dd.className = 'sg-links';
