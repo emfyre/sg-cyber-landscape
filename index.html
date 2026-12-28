@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>(function(){try{var t=localStorage.getItem("sg-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Singapore Cyber and Data Breach Watch 2026</title>
@@ -20,14 +21,29 @@
   --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.12);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #1c1b19; --color-panel: #262523; --color-fg: #eeede8; --color-fg-muted: #a5a39c;
     --color-border-line: #3a3936; --cds-border: #3a3936;
     --color-ok: #6cc28e; --color-warn: #e0a54a; --color-bad: #e57a67;
     --cds-chart-axis: #8f8d86; --cds-chart-muted: #55534e; --cds-text-secondary: #a5a39c;
     --cds-surface-popover: #2f2e2b; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.5);
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+    --color-bg: #1c1b19; --color-panel: #262523; --color-fg: #eeede8; --color-fg-muted: #a5a39c;
+    --color-border-line: #3a3936; --cds-border: #3a3936;
+    --color-ok: #6cc28e; --color-warn: #e0a54a; --color-bad: #e57a67;
+    --cds-chart-axis: #8f8d86; --cds-chart-muted: #55534e; --cds-text-secondary: #a5a39c;
+    --cds-surface-popover: #2f2e2b; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+.sg-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cds-gap-md); }
+.sg-titlerow h1 { flex: 1 1 auto; }
+.sg-theme-btn { flex: 0 0 auto; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 6px 12px; cursor: pointer; margin-top: 6px; white-space: nowrap; }
+.sg-theme-btn:hover { border-color: var(--color-fg-muted); }
+.sg-theme-btn:focus-visible { outline: 2px solid var(--color-warn); outline-offset: 2px; }
 html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 #dash-root { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; box-sizing: border-box; }
 .dash-select { font: inherit; font-size: 14px; color: var(--color-fg); background: var(--color-panel);
@@ -204,7 +220,10 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
     <button type="button" class="sg-ticker-btn" id="ticker-btn" aria-pressed="false">Pause</button>
   </aside>
   <header id="top">
-    <h1>Singapore Cyber and Data Breach Watch 2026</h1>
+    <div class="sg-titlerow">
+      <h1>Singapore Cyber and Data Breach Watch 2026</h1>
+      <button type="button" class="sg-theme-btn" id="theme-btn" aria-label="Switch between light and dark mode">Dark mode</button>
+    </div>
     <p class="sg-lede"><b data-draw="lede-total" data-source="summary" data-field="total" data-row="0" class="dash-skeleton">—</b> incidents involving Singapore organisations were made public between January and 27 December 2026, and <b data-draw="lede-q4" data-source="summary" data-field="q4" data-row="0" class="dash-skeleton">—</b> of them came out from October onwards. <span data-draw="lede-sector" data-source="summary" data-field="top_sector" data-row="0" class="dash-skeleton">—</span> had the most, with <b data-draw="lede-sector-n" data-source="summary" data-field="top_sector_n" data-row="0" class="dash-skeleton">—</b>. The largest was at <span data-draw="lede-largest" data-source="summary" data-field="largest_org" data-row="0" class="dash-skeleton">—</span>, with <b data-draw="lede-largest-n" data-source="summary" data-field="largest_records" data-row="0" class="dash-skeleton">—</b> people's data exposed. Close behind was <span data-draw="lede-nhg" data-source="summary" data-field="nhg_org" data-row="0" class="dash-skeleton">—</span>, where about <b data-draw="lede-nhg-n" data-source="summary" data-field="nhg_records" data-row="0" class="dash-skeleton">—</b> people's NRIC numbers and chronic disease codes were accessed.</p>
     <p class="sg-muted">Compiled from news reports, company notices, regulator statements and public trackers. Counts mix people and records as each organisation reported them.</p>
   </header>
@@ -1010,5 +1029,17 @@ window.sgSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-sk
 
 <p class="sg-foot">Compiled from public sources. Each incident links to the report it came from.</p>
 </div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-btn');
+  if(!btn) return;
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  function current(){var t=root.getAttribute('data-theme');if(t)return t;return mq&&mq.matches?'dark':'light';}
+  function label(){var c=current();btn.textContent=c==='dark'?'Light mode':'Dark mode';btn.setAttribute('aria-pressed',c==='dark'?'true':'false');}
+  btn.addEventListener('click',function(){var n=current()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('sg-theme',n);}catch(e){}label();});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',label);
+  label();
+})();
+</script>
 </body>
 </html>
