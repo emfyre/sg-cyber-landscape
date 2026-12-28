@@ -79,6 +79,8 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 .sg-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); align-items: start; }
 .sg-tablewrap { overflow-x: auto; max-height: 620px; overflow-y: auto; }
 .sg-mswrap { max-height: 620px; overflow-y: auto; padding-right: 4px; }
+.sg-ms-sum { margin: 0 0 10px; font-weight: 500; }
+@media screen and (min-width: 900px) { #context > #milestones .sg-mswrap { flex: 1 1 0; min-height: 0; max-height: none; } }
 #context { align-items: stretch; }
 #context > .sg-card { display: flex; flex-direction: column; }
 .sg-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
@@ -351,6 +353,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
   <section class="sg-split" id="context">
     <div class="sg-card" id="milestones" data-embeddable>
       <h2>Government cyber updates and statements</h2>
+      <p class="sg-ms-sum" data-draw="ms-sum" data-source="milestones"></p>
       <div class="sg-filters" style="margin-bottom: var(--cds-gap-md);">
         <label>Kind<select class="dash-select" data-draw="pf-kind" aria-label="Kind of item" data-source="milestones"></select></label>
         <label>Agency<select class="dash-select" data-draw="pf-agency" aria-label="Agency" data-source="milestones"></select></label>
@@ -613,6 +616,19 @@ window.sgSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-sk
   }
   policySelect('pf-kind', 'pkind', 'All kinds', 'kind');
   policySelect('pf-agency', 'pagency', 'All agencies', 'agency');
+  dash.draw('ms-sum', (el) => {
+    const d = dash.data('milestones');
+    if (d.status !== 'ok' || !d.data) { el.textContent = ''; return; }
+    const rows = d.data;
+    const names = { 'Statement or alert': ['statement or alert', 'statements or alerts'], "Minister's speech": ["minister's speech", "ministers' speeches"], 'Reply in Parliament': ['reply in Parliament', 'replies in Parliament'], 'Rule or standard': ['rule or standard', 'rules or standards'], 'Report or figures': ['report or set of figures', 'reports or sets of figures'], 'National strategy': ['national strategy', 'national strategies'], 'News report': ['news report', 'news reports'] };
+    const tally = (key) => { const m = new Map(); rows.forEach((r) => { if (r[key]) m.set(r[key], (m.get(r[key]) || 0) + 1); }); return Array.from(m.entries()).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); };
+    const kinds = tally('kind').map(([k, n]) => { const w = names[k] || [k.toLowerCase(), k.toLowerCase()]; return n + ' ' + (n === 1 ? w[0] : w[1]); });
+    const list = kinds.length > 1 ? kinds.slice(0, -1).join(', ') + ' and ' + kinds[kinds.length - 1] : kinds.join('');
+    const ag = tally('agency');
+    let tail = '';
+    if (ag.length >= 2) tail = ' ' + ag[0][0] + ' (' + ag[0][1] + ') and ' + ag[1][0] + ' (' + ag[1][1] + ') issued the most.';
+    el.textContent = rows.length + ' items: ' + list + '.' + tail;
+  });
   dash.draw('pf-count', (el) => {
     const d = dash.data('milestones');
     if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
