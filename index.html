@@ -90,6 +90,8 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 @container (min-width: 600px) { .sg-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .sg-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); } #card-month { grid-column: auto; } }
 @container (min-width: 900px) { #headline.sg-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+#headline .sg-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+#headline .sg-tile > .sg-label:first-child { align-self: end; }
 .sg-chart { position: relative; min-height: 240px; }
 .sg-chart svg { display: block; width: 100%; }
 .sg-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
