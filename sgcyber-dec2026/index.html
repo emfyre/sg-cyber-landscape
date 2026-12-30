@@ -31,7 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-app
 main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 .home{font-size:13px;margin:0 0 14px}.home a{color:var(--mute);text-decoration:none}.home a:hover,.home a:focus-visible{color:var(--ink);text-decoration:underline}
 .brand{display:flex;align-items:center;gap:16px;margin:0 0 12px}.logo{width:64px;height:64px;flex:none}
-.brand>div{flex:1 1 auto}.theme-btn{flex:0 0 auto;align-self:flex-start;font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;margin-top:6px;white-space:nowrap}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+.brand>div{flex:1 1 auto}.theme-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:32px;margin:0;font:inherit;font-size:13px;line-height:1;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 12px;cursor:pointer;white-space:nowrap}
+#theme-btn{min-width:96px}#print-btn{min-width:64px}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
 .brand h1{margin:0}.brand p{margin:4px 0 0;color:var(--mute);font-size:15px}
 h1{font:400 clamp(32px,5vw,48px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 10px}
 .lede{margin:0 0 18px;font-size:16px}
@@ -65,18 +66,43 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Georgia,"Times New Roman",serif;margin:0 0
 .ev.sel{outline:2px solid var(--ink)}
 #info{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 #info h2{font:400 22px/1.2 Georgia,serif;margin:0 0 6px}
-#info p{margin:6px 0;max-width:75ch}
+#info p{margin:6px 0}
 #info .meta{font-size:13px;color:var(--mute)}
 #info a{color:var(--acc)}
 footer{margin-top:24px;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.cal{grid-template-columns:minmax(0,1fr);gap:8px}.wd,.day.empty,.day.none{display:none}.day{min-height:0}.dn{font-size:14px}.ev{font-size:14px}.ev small{font-size:12.5px}}
+.tools{flex:0 0 auto;align-self:flex-start;display:flex;align-items:center;gap:8px;margin-top:6px}
+@media(max-width:600px){.brand{flex-wrap:wrap;gap:10px 14px}.tools{order:-1;flex-basis:100%;justify-content:flex-end;margin-top:0}}
+
+.psrc{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+:root:root:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#1f1e1d;--mute:#5a5955;--line:#cfccc4;--acc:#b3412f;--accbg:#f6e3dd;--warn:#a86a10;--warnbg:#f7ecd8;--blue:#2c5f8a;--bluebg:#e0eaf3;--claim:#8a8984}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10px;background:#fff}
+main{max-width:none;padding:0}
+.home,.tools,.bar button,#info{display:none!important}
+.brand{margin-bottom:4px}.logo{width:34px;height:34px}
+h1{font-size:24px;margin:0 0 2px}.brand p{font-size:11px;margin:0}
+.lede{font-size:10.5px;margin:0 0 6px}
+.figs{grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 6px}.fig{padding:5px 8px}.fig b{font-size:17px;margin:1px 0}.fig span{font-size:9px}
+.bar{margin:0 0 4px}.bar .note{margin-left:0;font-size:9px}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px}
+.wd{display:block!important;font-size:9px;padding:0 2px}
+.day,.day.empty,.day.none{display:flex!important;min-height:0;padding:3px;gap:2px;break-inside:avoid;border-radius:5px}
+.dn{font-size:9px}
+.ev{font-size:8px;line-height:1.15;padding:1px 3px;gap:3px}.ev small{font-size:7.5px}
+.ev .ini{width:14px;height:14px;font-size:6px;flex:0 0 14px}
+footer{margin-top:6px;font-size:8.5px}
+.psrc{display:block;margin:6px 0 0;padding-top:4px;border-top:1px solid var(--line);font-size:9px;font-weight:600;color:var(--ink)}
+}
 @media(prefers-reduced-motion:no-preference){#info{scroll-margin-top:16px}}
 </style>
 </head>
 <body>
 <main>
 <nav class="home" aria-label="Site"><a href="https://sgcyber.techriskboard.com/">← Singapore Cyber and Data Breach Watch</a></nav>
-<header class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Dreadful December logo"><rect x="4" y="9" width="56" height="51" rx="9" fill="var(--acc)"/><rect x="4" y="9" width="56" height="15" rx="9" fill="var(--ink)"/><rect x="4" y="17" width="56" height="7" fill="var(--ink)"/><rect x="16" y="3" width="6" height="13" rx="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><rect x="42" y="3" width="6" height="13" rx="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><path d="M24 38v-5a8 8 0 0 1 15-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="20" y="37" width="24" height="17" rx="3" fill="#fff"/><path d="M33 37l-3 6 4 3-3 8" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/></svg><div><h1>Dreadful December</h1><p>The busiest month this year for cyber incidents involving Singapore organisations</p></div><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark mode">Dark mode</button></header>
+<header class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Dreadful December logo"><rect x="4" y="9" width="56" height="51" rx="9" fill="var(--acc)"/><rect x="4" y="9" width="56" height="15" rx="9" fill="var(--ink)"/><rect x="4" y="17" width="56" height="7" fill="var(--ink)"/><rect x="16" y="3" width="6" height="13" rx="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><rect x="42" y="3" width="6" height="13" rx="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><path d="M24 38v-5a8 8 0 0 1 15-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="20" y="37" width="24" height="17" rx="3" fill="#fff"/><path d="M33 37l-3 6 4 3-3 8" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/></svg><div><h1>Dreadful December</h1><p>The busiest month this year for cyber incidents involving Singapore organisations</p></div><div class="tools"><button type="button" class="theme-btn" id="print-btn" aria-label="Print this calendar">Print</button><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark mode">Dark mode</button></div></header>
 <p class="lede">44 incidents involving Singapore organisations were made public in December, 36 of them confirmed by the organisation. The busiest day was 29 Dec, with 6. Each incident sits on the day it was made public. Solid entries are confirmed; dashed ones are leak-site claims the organisation hasn't confirmed.</p>
 <div class="figs">
 <div class="fig"><span>Made public in December</span><b>44</b><span>Out of 83 this year</span></div>
@@ -92,6 +118,7 @@ footer{margin-top:24px;font-size:13px;color:var(--mute)}
 </div>
 <div class="cal" id="cal" aria-label="December 2026"></div>
 <section id="info" aria-live="polite"><h2>Press an entry</h2><p class="meta">Its details and sources show here.</p></section>
+<p class="psrc">Tech Risk Board · sgcyber.techriskboard.com · Printed</p>
 <footer>Built from the incident data on the Singapore Cyber and Data Breach Watch 2026, as of 30 December 2026. Dates are when each incident was made public, not when it happened. Counts mix people and records as each organisation reported them.</footer>
 </main>
 <script>
@@ -141,6 +168,7 @@ draw();
 }
 </script>
 <script>
+(function(){var pb=document.getElementById('print-btn');if(pb)pb.addEventListener('click',function(){window.print();});})();
 (function(){
   var root=document.documentElement,btn=document.getElementById('theme-btn');if(!btn) return;
   var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
